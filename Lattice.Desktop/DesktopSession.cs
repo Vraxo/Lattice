@@ -219,7 +219,7 @@ internal sealed class DesktopSession(
 
         if (entry.Kind == DesktopTurnKind.AmbiguousInput
             && previousContext.Kind == RecentFileContextKind.MultipleFiles
-            && DesktopRequestProcessor.IsFollowUpReferenceTurn(entry))
+            && CandidateSelectionResolver.IsFollowUpReferenceTurn(entry))
         {
             return previousContext;
         }
