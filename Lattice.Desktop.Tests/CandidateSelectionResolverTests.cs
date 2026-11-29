@@ -45,7 +45,7 @@ public sealed class CandidateSelectionResolverTests
     [Fact]
     public void NumericRepliesRespectExistingDefaultDisplayLimitButPathsCanSelectBeyondIt()
     {
-        string[] paths = Enumerable.Range(1, 11).Select(index => $"folder{index}/Program.cs").ToArray();
+        string[] paths = [.. Enumerable.Range(1, 11).Select(index => $"folder{index}/Program.cs")];
         RecentFileContext context = RecentFileContext.Multiple([.. paths]);
 
         Assert.True(CandidateSelectionResolver.TryResolveCandidateSelection("10", context, out string? tenth));
